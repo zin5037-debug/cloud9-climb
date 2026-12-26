@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CLOUD9 CLIMB — live second-screen leaderboard (offline, localStorage + BroadcastChannel).">
+  <title>CLOUD9 CLIMB — Today's Top 9</title>
+  <link rel="stylesheet" href="css/leaderboard.css">
+</head>
+<body>
+<div id="board">
+  <header>
+    <div>
+      <p class="eyebrow">CLOUD9 CLIMB · SECOND SCREEN</p>
+      <h1>TODAY'S TOP 9</h1>
+    </div>
+    <div class="datebox">
+      <div id="lb-date">—</div>
+      <div id="lb-count">0 runs today</div>
+    </div>
+  </header>
+
+  <ol id="lb-list"></ol>
+  <p id="lb-empty" class="empty hidden">Waiting for the first climber…</p>
+
+  <footer>
+    <p id="lb-improved"></p>
+    <p class="footnote">Same sky for everyone today · fully offline · resets at local midnight</p>
+    <button id="lb-reset" class="reset hidden" type="button">RESET TODAY'S BOARD</button>
+  </footer>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/leaderboard-page.js"></script>
+</body>
+</html>

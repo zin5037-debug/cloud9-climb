@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CLOUD9 CLIMB — unit tests</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", Arial, sans-serif; background: #0b1230; color: #e8eeff; padding: 32px 48px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    #summary { font-size: 22px; font-weight: 800; margin: 8px 0 20px; }
+    #summary.ok { color: #7ef9d0; }
+    #summary.bad { color: #ff8a9a; }
+    ol { margin: 0; padding-left: 26px; line-height: 1.7; font-size: 16px; }
+    li.pass { color: #a8ffd8; }
+    li.fail { color: #ff8a9a; }
+    .err { display: block; white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+    footer { margin-top: 24px; color: #8ea2cc; font-size: 14px; }
+  </style>
+</head>
+<body>
+<h1>CLOUD9 CLIMB — unit tests</h1>
+<p id="summary">Running…</p>
+<ol id="test-results"></ol>
+<footer>Pure-logic tests (no DOM/game loop). Open this page in any browser; everything runs offline.<br>
+The same suite can be driven headlessly by tools/playtest_smoke.py.</footer>
+
+<script src="../js/config.js"></script>
+<script src="../js/util.js"></script>
+<script src="../js/sky-script.js"></script>
+<script src="../js/storage.js"></script>
+<script src="tests.js"></script>
+</body>
+</html>

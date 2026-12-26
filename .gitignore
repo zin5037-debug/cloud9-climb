@@ -1,0 +1,26 @@
+# --- OS -------------------------------------------------------------
+.DS_Store
+Thumbs.db
+
+# --- JetBrains: commit project files as evidence, never machine state
+# (rules encourage committing .idea / .junie / .air as supporting evidence)
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/dictionaries/
+.idea/httpRequests/
+.idea/usage.statistics.xml
+.idea/jarRepositories.xml
+junie/cache/
+.junie/cache/
+.junie/tmp/
+.air/cache/
+.air/tmp/
+
+# --- Python ----------------------------------------------------------
+__pycache__/
+*.pyc
+
+# --- local test artifacts ---------------------------------------------
+docs/screenshots/_tmp/
+*.log

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CLOUD9 CLIMB — a 60-second mouse-only aim climber built for the Cloud9 x JetBrains: Sky's the Limit Hackathon 2026 (Category 3: Event Mini Game).">
+  <title>CLOUD9 CLIMB — Flick to the Sky</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="game" width="1920" height="1080" aria-label="CLOUD9 CLIMB game canvas"></canvas>
+
+    <!-- ============================ TITLE ============================ -->
+    <section id="screen-title" class="screen screen-title" aria-label="Title screen — click anywhere to play">
+      <div class="title-copy">
+        <p class="eyebrow">CLOUD9 × JETBRAINS · SKY'S THE LIMIT HACKATHON 2026 · CATEGORY 3</p>
+        <h1 class="logo">CLOUD9<br><span>CLIMB</span></h1>
+        <p class="tagline">Flick to the Sky</p>
+        <ul class="how">
+          <li><span class="n">1</span>Click the glowing <b>sky orbs</b></li>
+          <li><span class="n">2</span>Dodge the <b>storm fog</b></li>
+          <li><span class="n">3</span>Reach <b>Cloud 9</b> in 60 seconds</li>
+        </ul>
+        <button id="btn-play" class="btn btn-primary" type="button"><span>CLICK TO PLAY</span><i aria-hidden="true">▸</i></button>
+        <p class="tiny">Mouse only · 60 seconds · Today's sky is the same for everyone</p>
+      </div>
+
+      <aside class="title-board" aria-label="Today's top 3">
+        <h2>TODAY'S TOP 3</h2>
+        <ol id="title-top3" class="top3"></ol>
+        <p id="title-date" class="board-date"></p>
+      </aside>
+
+      <footer class="footer">Fan-made mini game for the Cloud9 × JetBrains hackathon · Original code, art &amp; audio · Offline · No account</footer>
+    </section>
+
+    <!-- ========================== COUNTDOWN ========================== -->
+    <section id="screen-countdown" class="screen screen-countdown hidden" aria-live="polite">
+      <div id="countdown-label">3</div>
+      <div class="countdown-sub">GET READY</div>
+    </section>
+
+    <!-- ============================ RESULT =========================== -->
+    <section id="screen-result" class="screen screen-result hidden" aria-label="Result screen">
+      <div class="card result-card">
+        <p id="result-kicker" class="kicker">RUN COMPLETE</p>
+        <h2 id="result-title">TIME UP!</h2>
+        <div class="result-scoreline"><span id="result-score">0</span><small>POINTS</small></div>
+
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-label">ACCURACY</span><span id="stat-accuracy" class="stat-value">0.0%</span></div>
+          <div class="stat"><span class="stat-label">FASTEST HIT</span><span id="stat-fastest" class="stat-value">—</span></div>
+          <div class="stat"><span class="stat-label">MAX COMBO</span><span id="stat-combo" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">FLOOR</span><span id="stat-floor" class="stat-value">1 / 9</span></div>
+        </div>
+
+        <div class="initials-row">
+          <div class="initials-label">ENTER YOUR INITIALS</div>
+          <div id="initials-slots" class="initials-slots" aria-live="polite"></div>
+          <div id="initials-grid" class="initials-grid" role="group" aria-label="Letter pad"></div>
+          <div class="initials-actions">
+            <button id="btn-del" class="btn btn-ghost" type="button">DEL</button>
+            <button id="btn-save" class="btn btn-primary" type="button">SAVE SCORE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== LEADERBOARD ======================== -->
+    <section id="screen-leaderboard" class="screen screen-leaderboard hidden" aria-label="Today's top 9">
+      <div class="card board-card">
+        <p class="kicker">TODAY'S SKY</p>
+        <h2>TOP 9</h2>
+        <ol id="board-list" class="board-list"></ol>
+        <p id="board-improved" class="board-improved"></p>
+        <div class="board-actions">
+          <button id="btn-again" class="btn btn-primary" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <button id="btn-mute" class="mute" type="button" title="Toggle sound">SOUND: ON</button>
+    <div id="debug-badge" class="debug-badge hidden"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/util.js"></script>
+<script src="js/sky-script.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
