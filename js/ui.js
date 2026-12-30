@@ -27,6 +27,8 @@
     this.initials = 'AAA';
     this.activeSlot = 0;
     this._lastCd = null;
+    this.srStatus = id('sr-status');
+    this._lastFloor = 0;
 
     this.buildInitialsGrid();
     this.wire();
@@ -106,17 +108,37 @@
     id('btn-again').addEventListener('click', function () { g.playAgain(); });
 
     this.doc.addEventListener('keydown', function (ev) {
-      if (g.state !== CC.Game.STATE.RESULT) return;
       var k = ev.key;
-      if (/^[a-zA-Z]$/.test(k)) {
-        self.pressLetter(k.toUpperCase());
+      if ((k === 'm' || k === 'M') && g.state !== CC.Game.STATE.RESULT) {
+        var next = !g.audio.isMuted();
+        g.audio.setMuted(next);
+        CC.Storage.setMuted(next);
+        self.applyMuteLabel();
         ev.preventDefault();
-      } else if (k === 'Backspace') {
-        self.pressDelete();
-        ev.preventDefault();
-      } else if (k === 'Enter') {
-        if (!id('btn-save').disabled) self.saveScore();
-        ev.preventDefault();
+        return;
+      }
+      if (g.state === CC.Game.STATE.TITLE) {
+        if (k === 'Enter' || k === ' ') {
+          g.audio.unlock();
+          g.startCountdown(g.now());
+          ev.preventDefault();
+        }
+      } else if (g.state === CC.Game.STATE.LEADERBOARD) {
+        if (k === 'Enter') {
+          g.playAgain();
+          ev.preventDefault();
+        }
+      } else if (g.state === CC.Game.STATE.RESULT) {
+        if (/^[a-zA-Z]$/.test(k)) {
+          self.pressLetter(k.toUpperCase());
+          ev.preventDefault();
+        } else if (k === 'Backspace') {
+          self.pressDelete();
+          ev.preventDefault();
+        } else if (k === 'Enter') {
+          if (!id('btn-save').disabled) self.saveScore();
+          ev.preventDefault();
+        }
       }
     });
 
@@ -132,6 +154,10 @@
     b.classList.toggle('muted', this.game.audio.isMuted());
   };
 
+  UI.prototype.announce = function (msg) {
+    if (this.srStatus && this.srStatus.textContent !== msg) this.srStatus.textContent = msg;
+  };
+
   /* ---------------- state transitions ---------------- */
 
   UI.prototype.onStateChange = function (state) {
@@ -144,18 +170,26 @@
         this._lastCd = null;
         this.show('countdown');
         this.updateCountdown(this.game.now());
+        this.announce('Get ready');
+        this._lastFloor = 0;
         break;
       case CC.Game.STATE.PLAYING:
+        this.show(null);
+        this._lastFloor = 1;
+        this.announce('Run started. Click the glowing sky orbs and avoid the storm fog.');
+        break;
       case CC.Game.STATE.DEMO:
         this.show(null);
         break;
       case CC.Game.STATE.RESULT:
         this.show('result');
         this.renderResult();
+        this.announce('Run complete. ' + this.game.result.score + ' points, reached floor ' + this.game.result.floor + ' of 9.');
         break;
       case CC.Game.STATE.LEADERBOARD:
         this.show('leaderboard');
         this.renderLeaderboard();
+        this.announce('Score saved. Today top 9 shown.');
         break;
       default:
         this.show(null);
@@ -165,6 +199,10 @@
 
   UI.prototype.tick = function (now) {
     if (this.game.state === CC.Game.STATE.COUNTDOWN) this.updateCountdown(now);
+    if (this.game.state === CC.Game.STATE.PLAYING && this.game.floor > 1 && this.game.floor !== this._lastFloor) {
+      this._lastFloor = this.game.floor;
+      this.announce('Floor ' + this.game.floor + ' - ' + CC.FLOOR_NAMES[this.game.floor - 1]);
+    }
   };
 
   UI.prototype.updateCountdown = function (now) {
