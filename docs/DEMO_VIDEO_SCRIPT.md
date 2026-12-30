@@ -33,7 +33,7 @@
 | 1:40–1:55 | Initials pad: three clicks with the mouse → `SAVE SCORE` → in-page **TODAY'S TOP 9** with the row highlighted, `★ MOST IMPROVED` | `No keyboard. No account. Three clicks on the initials pad.` |
 | 1:55–2:15 | **Second screen**: leaderboard.html on a second window updating as a new score saves (side-by-side desktop capture); idle 15 s → auto reset to title → attract demo starts | `Second screen: TODAY'S TOP 9, synced offline. Self-resetting kiosk mode.` |
 | 2:15–2:30 | DevTools → Network → Offline → reload → game still plays; check `?kiosk=1` fullscreen + reticle (cursor hidden) | `Fully offline. Same sky for everyone today — date-seeded spawns.` |
-| 2:30–2:45 | JetBrains Air screen: WebStorm + Air panel + Junie session (real footage — see `docs/JETBRAINS_TOOLING.md`) | `Built with JetBrains WebStorm, JetBrains Air and AI Coding Agent Junie.` + bonus pointer to `AI_SHOWCASE.md` |
+| 2:30–2:45 | Built-with card: JetBrains Junie (AI Coding Agent, Junie CLI) + session log/commit (`docs/JETBRAINS_TOOLING.md`, `AI_SHOWCASE.md`) | `Built with JetBrains Junie — 6 logged sessions · commit 88e8c86` |
 | 2:45–2:55 | End card: game logo, category, links | `CLOUD9 CLIMB — Category 3 · Event Mini Game · link in the submission` |
 
 ## Shot list to capture (once the build is final)
@@ -46,7 +46,7 @@
 6. `second-screen` — two windows side by side: game on the left, leaderboard on the right; save a new score and show the row appear.
 7. `idle-reset` — title → demo after 20 s (can be sped up with a cut).
 8. `offline` — DevTools network offline + reload (or if Wi-Fi is already off, show the network indicator).
-9. `jetbrains` — WebStorm with the Air tool window + a Junie session; real footage only.
+9. `jetbrains` — title card listing the real Junie CLI sessions (no IDE footage: no IDE was used).
 
 ## Recording checklist
 
@@ -82,7 +82,7 @@ Bonus write-up: <AI_SHOWCASE_URL>
 1:40 Initials + TODAY'S TOP 9
 1:55 Second-screen offline leaderboard
 2:15 Offline / kiosk mode
-2:30 Built with JetBrains WebStorm, JetBrains Air and Junie
+2:30 Built with JetBrains Junie (AI Coding Agent, Junie CLI)
 
 Original code, procedural art and synthesised audio. No third-party assets.
 ```
@@ -103,5 +103,5 @@ Original code, procedural art and synthesised audio. No third-party assets.
 > Every visitor today gets the same sky. The board resets at midnight, and the
 > kiosk resets itself for the next player.
 > It runs fully offline, in one browser window, with zero dependencies.
-> Built with JetBrains WebStorm, JetBrains Air and Junie.
+> Built with JetBrains Junie (AI Coding Agent, Junie CLI).
 > CLOUD9 CLIMB. Flick to the sky.

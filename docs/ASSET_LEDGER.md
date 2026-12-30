@@ -32,7 +32,7 @@ properly licensed — no third-party trademarks, music, fonts or assets.*
 
 ## Tools used to build (not shipped)
 
-- JetBrains WebStorm, JetBrains Air, Junie — see `docs/JETBRAINS_TOOLING.md`.
+- JetBrains Junie (Junie CLI 26.12.2 EAP) — see `docs/JETBRAINS_TOOLING.md`.
 - Python 3 + Playwright (dev verification only, `tools/`; not part of the
   runtime).
 - No paid asset packs, no stock footage, no audio samples.

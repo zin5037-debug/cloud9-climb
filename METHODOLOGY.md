@@ -97,3 +97,15 @@ Category 3) is not used.
 - Hopper/“beat the staff” ghost score for events.
 - A Korean / Japanese HUD switch for international events.
 - Optional AI-art background variants (still original) behind a toggle.
+
+## 9. Built with JetBrains Junie
+
+The final polish pass — keyboard shortcuts (Enter/Space to start, `M` to mute,
+Enter on the leaderboard to play again), a screen-reader live status region
+(`#sr-status`) and the title-instruction spacing fix — was made with **JetBrains
+Junie (AI Coding Agent) via Junie CLI 26.12.2 EAP**, running headless in the
+project folder with a custom OpenAI-compatible model profile. Six sessions are
+logged with transcripts in `docs/jetbrains-sessions/` (commit `88e8c86`); one
+first attempt at the spacing fix was rejected after visual review and redone.
+No JetBrains IDE, JetBrains Air or AI Ultimate credits were used (the free
+hackathon codes were out of stock for our registration).

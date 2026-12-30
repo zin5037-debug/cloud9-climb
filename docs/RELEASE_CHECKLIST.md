@@ -1,5 +1,14 @@
 # Release & submission checklist
 
+> **Actual outcome (2026-12-31):** the hackathon's free JetBrains All Products Pack /
+> AI Ultimate codes were out of stock when our registration was processed (Devpost
+> notice 2026-12-30). The JetBrains tool actually used is **JetBrains Junie — AI
+> Coding Agent — via Junie CLI 26.12.2 (EAP)** with a custom OpenAI-compatible model
+> profile; six sessions are logged in `docs/jetbrains-session-log.md` and
+> `docs/jetbrains-sessions/` (commit `88e8c86`). No JetBrains IDE, JetBrains Air or
+> AI Ultimate credits were used. The checklist below is the original plan and is
+> kept for reference.
+
 *Cloud9 × JetBrains: Sky's the Limit Hackathon 2026 — Category 3 (Event Mini Game)*
 Hard deadline: **2027-01-12 11:00 a.m. Pacific = 2027-01-13 04:00 KST**
 Internal hard stop: **2027-01-12 18:00 KST** (10-hour buffer).

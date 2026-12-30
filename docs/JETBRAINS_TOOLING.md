@@ -1,53 +1,51 @@
-# Which JetBrains tools did we use, and what did each one do?
+# Which JetBrains tool did we use, and what did it do?
 
-> **STATUS: PENDING — complete this during the real build.**
-> The hackathon rules require every submission to be built with at least one
-> JetBrains tool and the text description to state **what each tool did**.
-> Only keep statements below that are backed by a real session in
-> `docs/jetbrains-session-log.md` (and by the committed `.junie/` / `.air/` /
-> `.idea/` evidence). Never write a tool you did not actually use.
+**Tool: JetBrains Junie — the AI Coding Agent — via Junie CLI 26.12.2 (build 4327.13, EAP).**
 
-## Required by the rules (as of 2026-12-26)
+Junie CLI ran in a Linux terminal on the `cloud9_climb` project folder. It was
+configured with a custom OpenAI-compatible model profile (`~/.junie/models`,
+`--model custom:gemini`) because the hackathon's free JetBrains All Products
+Pack / AI Ultimate codes were sold out before our registration was processed
+(Devpost notice, 2026-12-30). Nothing else from JetBrains was claimed or used:
+no JetBrains IDE, no JetBrains Air, no AI Ultimate credits.
 
-- “Your project must be built using at least one JetBrains tool: a JetBrains
-  IDE (such as IntelliJ IDEA, PyCharm, WebStorm, Rider or DataGrip),
-  JetBrains Air (standalone app, IDE plugin, web or CLI) or AI Coding Agent
-  Junie.”
-- “we encourage committing your .idea, .junie or .air folder as supporting
-  evidence.”
-- “Note: For Category 3, Rider is highly recommended for game development.”
-  — our game is a browser Canvas 2D game with no game engine, so **WebStorm**
-  is the primary IDE (Rider is on the table via the All Products Pack but is
-  not required; say so honestly in the write-up).
+## What Junie actually did (all in commit `88e8c86`)
 
-## Planned roles (confirm, then edit to match reality)
+| # | Session (KST) | Prompt (short) | Files changed | Result |
+|---|---|---|---|---|
+| 1 | 08:16 | Inspect the title instructions markup (no edits) | none | Read-only exploration; reported no HTML defect |
+| 2 | 08:19 | Spacing fix attempt via CSS flex gap/margin | `css/style.css` | Produced a regression (missing spaces) — reverted in #6 |
+| 3 | 08:20 | Keyboard shortcuts: Enter/Space start, M mute, Enter on leaderboard → play again | `js/ui.js` | Working: verified with Playwright |
+| 4 | 08:21 | Screen-reader live region `#sr-status` + state/floor announcements | `index.html`, `css/style.css`, `js/ui.js` | Working: verified with Playwright |
+| 5 | 08:24 | Stop the Floor 1 tick from overwriting "Run started" | `js/ui.js` | Fixed |
+| 6 | 08:27 | Correct spacing fix: wrap each instruction text in its own `<span>`, restore `gap: 18px` | `index.html`, `css/style.css` | Fixed; title screenshot re-checked |
 
-| Tool | What it is planned to do | Real evidence to link |
-|---|---|---|
-| **WebStorm** | Main IDE for the whole project: project config, JS inspections, refactoring, run configurations, debugging, test view | screenshots, `.idea/` (project files, run configs) |
-| **JetBrains Air** (in WebStorm) | Orchestrate the coding agents on this task; review diffs alongside the code; run agent sessions in parallel | `.air/`, `docs/jetbrains-session-log.md` entries, Air panel screenshot |
-| **AI Coding Agent Junie** (JetBrains AI Ultimate) | Implementation passes: e.g. sky renderer, HUD, storage tests, balance simulator — each session recorded with prompt → diff → review | session log + commit references |
-| **JetBrains AI Ultimate code** (hackathon registration) | 2 months of AI credits to run the cloud agents during the build | registration email (keep private) |
+Each session's transcript is saved in [`docs/jetbrains-sessions/`](jetbrains-sessions/),
+and the full prompt/outcome table is in [`docs/jetbrains-session-log.md`](jetbrains-session-log.md).
 
-## Draft text for the submission form (edit after the build)
+## What was NOT built with Junie
 
-> **WebStorm** was our main development environment for the JavaScript/Canvas
-> code base: project setup, code inspections and refactors, the run
-> configuration that serves the game locally, and the test runner for
-> `tests/tests.html`.
+The prototype v1 (game loop, sky renderer, HUD, storage, tests, balance
+simulator, booth guide) was written before these Junie sessions by the
+entrant's own AI-assisted toolchain. Junie was used for the accessibility,
+keyboard and title-polish changes listed above and nothing in this repository
+overstates that.
+
+## Draft answer for the Devpost text description
+
+> **AI Coding Agent Junie (JetBrains Junie CLI 26.12.2 EAP)** was our coding
+> agent for the final polish pass. Running headless in the project folder with
+> a custom OpenAI-compatible model profile, Junie (1) added keyboard shortcuts —
+> Enter/Space to start on the title screen, `M` to toggle sound, Enter on the
+> leaderboard to play again — without breaking the A–Z initials typing on the
+> result screen; (2) added an accessible live region so screen readers announce
+> the countdown, run start, floor-ups ("Floor 3 — GOLDEN HOUR"), the result
+> summary and the saved score; and (3) fixed the spacing of the title-screen
+> instruction list after its first CSS-only attempt was caught in review for
+> removing the spaces. Six Junie sessions are logged with transcripts in
+> `docs/jetbrains-sessions/`; the changes are in commit `88e8c86` and verified
+> by the unit tests (20/20) and the Playwright smoke + feature checks.
 >
-> **JetBrains Air** in WebStorm was our agent workspace: we ran … (describe
-> the real sessions: how many tasks, which agents, what was accepted/rejected).
->
-> **Junie** (through JetBrains AI Ultimate) implemented … (list real,
-> verifiable tasks, with commit hashes).
->
-> We also committed `.idea/`, `.air/` and `.junie/` as supporting evidence of
-> the workflow.
-
-## What NOT to write
-
-- Do not claim Rider, Godot/Unity, or any other tool we did not run.
-- Do not claim “100 % written by Junie” or any percentage unless it is
-  actually measured.
-- Do not paste personal account details (emails, license keys, phone numbers).
+> We did not use a JetBrains IDE, JetBrains Air or JetBrains AI Ultimate credits
+> — the hackathon's free codes were out of stock for our registration — so we
+> used the free-standing Junie CLI only and say so plainly.

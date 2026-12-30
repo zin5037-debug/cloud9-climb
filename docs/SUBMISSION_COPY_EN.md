@@ -68,8 +68,7 @@ pop up across the screen: click them to score and to climb.
 - **Verification** — 20 unit tests (`tests/tests.html`), a Playwright smoke
   test that drives the real game from title to leaderboard
   (`tools/playtest_smoke.py`), and a manual release checklist.
-- **JetBrains** — see “Which JetBrains tools did you use and what did each
-  one do?” below (and `docs/JETBRAINS_TOOLING.md`).
+- **JetBrains Junie (Junie CLI)** — accessibility, keyboard shortcuts and title polish in the final pass; see “Which JetBrains tools did you use and what did each one do?” below (and `docs/JETBRAINS_TOOLING.md`).
 
 ## Challenges we ran into
 
@@ -119,19 +118,13 @@ pop up across the screen: click them to score and to climb.
 ## Built With
 
 `javascript`, `canvas-2d`, `web-audio-api`, `html`, `css`, `localstorage`,
-`broadcastchannel`, `playwright`, `python`, `jetbrains-webstorm`,
-`jetbrains-air`, `junie`, `jetbrains-ai-ultimate`
+`broadcastchannel`, `playwright`, `python`, `jetbrains`, `junie`
 
 ## “Which JetBrains tools did you use and what did each one do?”
 
-> [FILL FROM REAL SESSIONS before submitting — see `docs/JETBRAINS_TOOLING.md`
-> and `docs/jetbrains-session-log.md`. Do not invent tool usage.]
-
-- **WebStorm** — the project’s IDE: project setup, JavaScript inspections,
-  refactors, run configurations, debugging …
-- **JetBrains Air (in WebStorm)** — …
-- **AI Coding Agent Junie (via JetBrains AI Ultimate)** — …
-- `git` — …
+- **JetBrains Junie — AI Coding Agent (Junie CLI 26.12.2 EAP)** — our coding agent for the final polish pass (commit `88e8c86`), run headless in the project folder with a custom OpenAI-compatible model profile. Junie added keyboard shortcuts (Enter/Space to start, `M` to mute, Enter on the leaderboard to play again) without breaking result-screen initials typing; added an accessible `#sr-status` live region so screen readers announce the countdown, run start, floor-ups, the result summary and the saved score; and corrected the spacing of the title-screen instruction list after a first CSS-only attempt was caught in review. Six sessions with transcripts: `docs/jetbrains-sessions/`, log: `docs/jetbrains-session-log.md`.
+- **What we did not use:** JetBrains IDE, JetBrains Air or JetBrains AI Ultimate credits — the hackathon's free codes were out of stock for our registration (Devpost notice, 2026-12-30). Only the free-standing Junie CLI was used, and earlier build steps were done with the entrant's own AI-assisted toolchain.
+- `git` / `gh` — repository and GitHub Pages.
 
 ## Try it out (testing instructions for judges)
 
