@@ -187,6 +187,9 @@ The difficulty model (approximate, from `tools/balance_sim.py`):
 
 **JetBrains Junie — the AI Coding Agent — via Junie CLI 26.12.2 (build 4327.13, EAP)** was used for the final accessibility, keyboard and title-polish pass (commit `88e8c86`), running headless on this project folder with a custom OpenAI-compatible model profile. The hackathon's free JetBrains codes were out of stock for our registration, so no JetBrains IDE, JetBrains Air or AI Ultimate credits were used.
 
+- **Demo video (YouTube, 1:34, public):** https://youtu.be/-FUR7JdORmc
+- **Live demo (GitHub Pages):** https://zin5037-debug.github.io/cloud9-climb/
+- **Devpost project:** https://devpost.com/software/cloud9-climb-flick-to-the-sky
 - See [docs/JETBRAINS_TOOLING.md](docs/JETBRAINS_TOOLING.md),
   [docs/jetbrains-session-log.md](docs/jetbrains-session-log.md),
   [docs/jetbrains-sessions/](docs/jetbrains-sessions/) and

@@ -128,12 +128,12 @@ pop up across the screen: click them to score and to climb.
 
 ## Try it out (testing instructions for judges)
 
-- **Live demo (player):** `<DEMO_URL>` → e.g. `https://<user>.github.io/cloud9-climb/`
-- **Booth mode:** `<DEMO_URL>?kiosk=1`
-- **Second-screen leaderboard:** `<DEMO_URL>leaderboard.html`
-- **Code repository:** `<REPO_URL>`
-- **Demo video (YouTube, public):** `<VIDEO_URL>`
-- **Bonus write-up (AI_SHOWCASE.md):** `<REPO_URL>/blob/main/AI_SHOWCASE.md`
+- **Live demo (player):** `https://zin5037-debug.github.io/cloud9-climb` → e.g. `https://<user>.github.io/cloud9-climb/`
+- **Booth mode:** `https://zin5037-debug.github.io/cloud9-climb?kiosk=1`
+- **Second-screen leaderboard:** `https://zin5037-debug.github.io/cloud9-climbleaderboard.html`
+- **Code repository:** `https://github.com/zin5037-debug/cloud9-climb`
+- **Demo video (YouTube, public):** `https://youtu.be/-FUR7JdORmc`
+- **Bonus write-up (AI_SHOWCASE.md):** `https://github.com/zin5037-debug/cloud9-climb/blob/main/AI_SHOWCASE.md`
 - **How to test:** open the live demo in a desktop browser (Chrome, Edge,
   Firefox or Safari). No login, no install, no payment. Click anywhere to
   start; play one 60-second run; enter initials on the on-screen pad; press
